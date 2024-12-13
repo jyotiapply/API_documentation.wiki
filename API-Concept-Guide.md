@@ -85,12 +85,12 @@ SchemaManager
 SchemaObjects
 1. AttributeTypes: The AttributeType SchemaObject contains numerous parameters:
 
-!Sr.No. ! Type ! Description !
+!Sr.No. ! Type   ! Description                                           !
 -----------------------------
-! 1. ! Number ! Double- precision floating-point format in JavaScript !
-! 2. !String ! Double-quoted Unicode with backslash escaping !
-! 3. !Boolean ! True or False!
-! 4. !Array !An ordered sequence of values !
+! 1.    ! Number ! Double- precision floating-point format in JavaScript !
+! 2.    !String  ! Double-quoted Unicode with backslash escaping         !
+! 3.    !Boolean ! True or False                                         !
+! 4.    !Array   !An ordered sequence of values                          !
 
 ##### Methods
 i. getSyntaxName() : Returns the associated Active Directory Syntax instance's name
@@ -99,8 +99,8 @@ NOTE: An AttributeType may inherit some characteristics from a SUP AttributeType
 
 2. ObjectClasses: The ObjectClass represents the list of mandatory and optional AttributeTypes.
 Description:
-> ObjectClassDescription = LPAREN WSP numericoid ; object identifier [ SP "NAME" SP qdescrs ] ; short names (descriptors) [ SP "DESC" SP qdstring ] ; description [ SP "OBSOLETE" ] ; not active [ SP "SUP" SP oids ] ; superior object classes [ SP kind ] ; kind of class [ SP "MUST" SP oids ] ; attribute types [ SP "MAY" SP oids ] ; attribute types extensions WSP RPAREN
-kind = "ABSTRACT" / "STRUCTURAL" / "AUXILIARY"
+`ObjectClassDescription = LPAREN WSP numericoid ; object identifier [ SP "NAME" SP qdescrs ] ; short names (descriptors) [ SP "DESC" SP qdstring ] ; description [ SP "OBSOLETE" ] ; not active [ SP "SUP" SP oids ] ; superior object classes [ SP kind ] ; kind of class [ SP "MUST" SP oids ] ; attribute types [ SP "MAY" SP oids ] ; attribute types extensions WSP RPAREN`
+`kind = "ABSTRACT" / "STRUCTURAL" / "AUXILIARY"`
 
 Each ObjectClass as a type (ABSTRACT, STRUCTURAL or AUXILIARY) and may inherit from another ObjectClass.
 NOTE: You may have an optional AttributeType defined in a parent, which is made mandatory.
