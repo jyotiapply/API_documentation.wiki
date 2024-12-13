@@ -152,4 +152,93 @@ SchemaObjects are stored in and retrieved from Registries.
 When you call SchemaManager.getAttributeType(String), the SchemaManager will look into the AttributeTypeRegistry for the AttributeType instance associated with the name or OID.  
 **NOTE**: You typically will not require to manipulate this class.  
 #### SchemaLoader
-The SchemaLoader is a utility class that loads a Schema into the SchemaManager. It comes in many flavours, depending on the source containing the Schema.
+The SchemaLoader is a utility class that loads a Schema into the SchemaManager. It comes in many flavours, depending on the source containing the Schema.  
+  
+  
+# Chapter 2. Active Directory API
+  
+## Logic
+The Active Directory Server -Java Virtual Machine counter-stack calls the sub-schemas in the API heap. The sub-schemas, in essence, contain Java classes that enclose objects. Methods access these classes and objects.  
+Conversely, the API too calls classes in the server.  
+  
+This logic applies to the APIs interactions with the clients – the end-point devices- the laptops, desktops, mobile phones.  
+Thus, this is the flow of the requests, responses and security between the Server, the API and the clients.  
+  
+## Interrelation between Active Directory Server, API and Client: Data Structures using JAVA  
+**Note**: (source code is .java) and (API level-.javac- compile stage) Class-Objects-Methods  
+   
+How JVM Data Structures access Class-Objects-Methods  
+  
+![JVM Data Structures access Class-Objects-Methods](https://github.com/user-attachments/assets/0e232de9-37c5-460e-9935-6c12204fd59a)  
+  
+This is elaborated in the subsequent sections:
+* Active Directory API Security
+* Active Directory Requests and Responses
+_Active DirectoryConnection class_  
+
+### The Active Directory API Rationale: Using Data Structures  
+
+We created a Java API for the Active Directory servers and clients accessing the directory and its sub-directories.  
+We had to communicate with other Active Directory servers, so we developed our own _Active DirectoryConnection class_. This was the first step toward a full Java API specifically designed for Active Directory usage on the Java platform.  
+  
+#### Key Features
+Key features of the new Active Directory API:
+1. A complete coverage of the Active Directory protocol
+2. A schema aware API
+3. An easy to use API
+4. An API taking advantage of the new Java construction (generics, ellipsis, NIO)  
+
+#### Result
+Our newly defined API fulfils all of these objectives.  
+We have delivered a powerful new Java Active Directory API that is available for everyone to use, including our sub-projects.  
+Preparation to code
+The XYZ Directory Active Directory API requires Java 7 or higher.  
+  
+Secondly, you must download the API. This package contains the Active Directory API plus all of its dependent jars (like commons-lang, ...).  
+  
+If you are using Maven, add the following dependency on api-all.jar:  
+`<dependency>`  
+`<groupId>org.directory.api</groupId>`  
+`<artifactId>api-all</artifactId>`  
+`<version>${ activedirectory-api-version}</version>`  
+`</dependency>`  
+ 
+## Usage: Data Structures
+  
+### AdministrativePoint  
+  
+An AdministrativePoint is an entry in the Directory Information Tree (DIT) which is associated with some AdministrativeArea.  
+
+We support 4 roles:
+* ACI (Access Control Item)
+* Collective Attributes
+* SubSchema
+* Triggers
+We also have three types of _AdministrativePoint_s:
+* Autonomous AdministrativePoint (AAP)
+* Specific AdministrativePoint (SAP)
+* Inner AdministrativePoint (IAP)  
+  
+Each of the roles has one of the 3 'flavors' (except the SubSchema which has only 2 flavors). So we have the following classes:  
+* AccessControl  
+o AccessControlAAP  
+o AccessControlSAP  
+o AccessControlIAP  
+* CollectiveAttribute  
+o CollectiveAttributeAAP  
+o CollectiveAttributeSAP  
+o CollectiveAttributeIAP  
+* Subschema  
+o SubschemaAAP  
+o SubschemaSAP  
+* Triggers  
+o TriggerExecutionAAP  
+o TriggerExecutionSAP  
+o TriggerExecutionIAP   
+  
+These classes store the following information:  
+1. dn : The DN of the root entry for this administration point.
+2. uuid : The associated entry UUID
+3. role : The Administrative role
+4. parent : The parent (if any) AdministrativePoint
+5. children : All the descendant of this AdministrativePoint 
