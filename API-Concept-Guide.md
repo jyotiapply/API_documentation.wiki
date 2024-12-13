@@ -101,18 +101,18 @@ NOTE: An AttributeType may inherit some characteristics from a SUP AttributeType
 
 Description:
 
-`ObjectClassDescription = LPAREN WSP
-     numericoid                 ; object identifier
-     [ SP "NAME" SP qdescrs ]   ; short names (descriptors)
-     [ SP "DESC" SP qdstring ]  ; description
-     [ SP "OBSOLETE" ]          ; not active
-     [ SP "SUP" SP oids ]       ; superior object classes
-     [ SP kind ]                ; kind of class
-     [ SP "MUST" SP oids ]      ; attribute types
-     [ SP "MAY" SP oids ]       ; attribute types
-     extensions WSP RPAREN
-
- kind = "ABSTRACT" / "STRUCTURAL" / "AUXILIARY"`
+`ObjectClassDescription = LPAREN WSP`  
+     `numericoid                 ; object identifier`  
+     `[ SP "NAME" SP qdescrs ]   ; short names (descriptors)`  
+     `[ SP "DESC" SP qdstring ]  ; description`  
+     `[ SP "OBSOLETE" ]          ; not active`  
+     `[ SP "SUP" SP oids ]       ; superior object classes`  
+     `[ SP kind ]                ; kind of class`  
+     `[ SP "MUST" SP oids ]      ; attribute types`  
+     `[ SP "MAY" SP oids ]       ; attribute types`  
+     `extensions WSP RPAREN`  
+  
+ `kind = "ABSTRACT" / "STRUCTURAL" / "AUXILIARY"`
 
 Each ObjectClass as a type (ABSTRACT, STRUCTURAL or AUXILIARY) and may inherit from another ObjectClass.
 NOTE: You may have an optional AttributeType defined in a parent, which is made mandatory.
@@ -121,10 +121,35 @@ i. getMayAttributeTypeOids() : gets the list of optional AttributeTypes (proper 
 ii. getMayAttributeTypes() : gets the list of optional AttributeTypes' OID(proper and inherited)
 
 3. Syntaxes
-The ActiveDirectorySyntax class implements the ActiveDirectory Syntaxes schema objects. Syntax defines constraints applied to the AttributeType value.
-Here is the RFC description of a Syntax:
-` SyntaxDescription = LPAREN WSP
-     numericoid                 ; object identifier
-     [ SP "DESC" SP qdstring ]  ; description
-     extensions WSP RPAREN      ; extensions`
+The ActiveDirectorySyntax class implements the ActiveDirectory Syntaxes schema objects. Syntax defines constraints applied to the AttributeType value.  
+Here is the RFC description of a Syntax:  
+  
+` SyntaxDescription = LPAREN WSP  
+     numericoid                 ; object identifier  
+     [ SP "DESC" SP qdstring ]  ; description  
+     extensions WSP RPAREN      ; extensions`  
+  
+The important part of the Syntax is its OID which is used in the AttributeType and MatchingRule.  
+  
+In order to enforce a Syntax, the Active Directory API is associated with a SyntaxChecker, which is a Java class).  
 
+Methods:  
+  
+There are the two important methods that you might require:  
+
+i.	getSyntaxChecker() : retreive the associated class that is used to check a syntax  
+ii.	isHumanReadable() : tells if the AttributeType is a String or a byte[]  
+  
+#### Directory  
+A Directory contains:  
+i. A registry per SchemaObject,  
+ii. A Global registry which is used to retreive a SchemaObject from its OID (the OID is unique), and  
+iii. A list of the loaded schemas.  
+So, a directory is the data centre of the SchemaManager.  
+  
+###### Registries
+SchemaObjects are stored in and retrieved from Registries.  
+When you call SchemaManager.getAttributeType(String), the SchemaManager will look into the AttributeTypeRegistry for the AttributeType instance associated with the name or OID.  
+**NOTE**: You typically will not require to manipulate this class.  
+#### SchemaLoader
+The SchemaLoader is a utility class that loads a Schema into the SchemaManager. It comes in many flavours, depending on the source containing the Schema.
