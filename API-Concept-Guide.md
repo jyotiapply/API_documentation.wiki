@@ -85,12 +85,12 @@ SchemaManager
 SchemaObjects
 1. AttributeTypes: The AttributeType SchemaObject contains numerous parameters:
 
-!Sr.No. ! Type   ! Description                                           !
------------------------------
-! 1.    ! Number ! Double- precision floating-point format in JavaScript !
-! 2.    !String  ! Double-quoted Unicode with backslash escaping         !
-! 3.    !Boolean ! True or False                                         !
-! 4.    !Array   !An ordered sequence of values                          !
+|Sr.No. | Type    | Description                                            |
+|-------|---------|-------------------------------------------------------|
+| 1.    | Number  | Double- precision floating-point format in JavaScript |
+| 2.    | String  | Double-quoted Unicode with backslash escaping         |
+| 3.    | Boolean | True or False                                         |
+| 4.    | Array   | An ordered sequence of values                         |
 
 ##### Methods
 i. getSyntaxName() : Returns the associated Active Directory Syntax instance's name
@@ -98,9 +98,21 @@ ii. isOperational() : tells if the AttributeType is an operational attribute (on
 NOTE: An AttributeType may inherit some characteristics from a SUP AttributeType. For example: the Syntax, MatchingRules, and so on. If you don't define the characteristics for a given AttributeType, they are inherited from its parent - if there is one.
 
 2. ObjectClasses: The ObjectClass represents the list of mandatory and optional AttributeTypes.
+
 Description:
-`ObjectClassDescription = LPAREN WSP numericoid ; object identifier [ SP "NAME" SP qdescrs ] ; short names (descriptors) [ SP "DESC" SP qdstring ] ; description [ SP "OBSOLETE" ] ; not active [ SP "SUP" SP oids ] ; superior object classes [ SP kind ] ; kind of class [ SP "MUST" SP oids ] ; attribute types [ SP "MAY" SP oids ] ; attribute types extensions WSP RPAREN`
-`kind = "ABSTRACT" / "STRUCTURAL" / "AUXILIARY"`
+
+`ObjectClassDescription = LPAREN WSP
+     numericoid                 ; object identifier
+     [ SP "NAME" SP qdescrs ]   ; short names (descriptors)
+     [ SP "DESC" SP qdstring ]  ; description
+     [ SP "OBSOLETE" ]          ; not active
+     [ SP "SUP" SP oids ]       ; superior object classes
+     [ SP kind ]                ; kind of class
+     [ SP "MUST" SP oids ]      ; attribute types
+     [ SP "MAY" SP oids ]       ; attribute types
+     extensions WSP RPAREN
+
+ kind = "ABSTRACT" / "STRUCTURAL" / "AUXILIARY"`
 
 Each ObjectClass as a type (ABSTRACT, STRUCTURAL or AUXILIARY) and may inherit from another ObjectClass.
 NOTE: You may have an optional AttributeType defined in a parent, which is made mandatory.
@@ -111,4 +123,8 @@ ii. getMayAttributeTypes() : gets the list of optional AttributeTypes' OID(prope
 3. Syntaxes
 The ActiveDirectorySyntax class implements the ActiveDirectory Syntaxes schema objects. Syntax defines constraints applied to the AttributeType value.
 Here is the RFC description of a Syntax:
+` SyntaxDescription = LPAREN WSP
+     numericoid                 ; object identifier
+     [ SP "DESC" SP qdstring ]  ; description
+     extensions WSP RPAREN      ; extensions`
 
