@@ -1,4 +1,4 @@
-* [API documentation](https://github.com/jyotiapply/API_documentation/wiki)
+* [API Documentation](https://github.com/jyotiapply/API_documentation/wiki)
    - [Copyright](Copyright)
    - [1. API Concept Guide](1.-API-Concept-Guide)
    - [2. Reference-Active-Directory-API-Security](2.-Reference-Active-Directory-API-Security)
