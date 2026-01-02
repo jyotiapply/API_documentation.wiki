@@ -16,7 +16,7 @@
                  1. [Directory](1.-API-Concept-Guide#directory)
                      - [Registries](1.-API-Concept-Guide#registries)
                  1. [SchemaLoader](1.-API-Concept-Guide#schemaloader)
-      1. [Chapter 2. Active Directory API]()
+      1. [Chapter 2. Active Directory API](https://github.com/jyotiapply/API_documentation/wiki/1.-API-Concept-Guide#chapter-2-active-directory-api)
           - [Logic](1.-API-Concept-Guide#logic)
              - [Interrelation between Active Directory Server, API and Client: Data Structures using JAVA](1.-API-Concept-Guide#interrelation-between-active-directory-server-api-and-client-data-structures-using-java)
              - [The Active Directory API Rationale: Using Data Structures](1.-API-Concept-Guide#the-active-directory-api-rationale-using-data-structures)
