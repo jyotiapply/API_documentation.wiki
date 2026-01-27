@@ -13,5 +13,5 @@ _(***Literal warning)_
 ### _Note_
 
  _I had designed and authored this guide way back in 2017. I have pursued many API courses and worked on API projects post that. So, kindly be informed that I have much more knowledge than certain errors that might be reflected in this guide._  
-_This guide is meant for inspection by recruiting personnel or amateurs who are trying to understand the API landscape._
+_This guide is meant for inspection by recruiting personnel or amateurs who are trying to understand the API landscape._  
 _(Factual section)_
