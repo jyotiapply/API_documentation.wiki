@@ -7,9 +7,11 @@ _(Fictitious section)_
 
 ### _Warning_
 _No part of the contents of this guide or the entire guide may be reproduced or transmitted in any form or by  means without the written permission of me the author - Jyoti Chitre. It had been used by someone earlier and I don't wish that it recur._  
+_My API documentation has been cloned several times despite above warnings. STOP IT, don't use my work, or else I will take an action._  
 _(***Literal warning)_  
 
 ### _Note_
 
  _I had designed and authored this guide way back in 2017. I have pursued many API courses and worked on API projects post that. So, kindly be informed that I have much more knowledge than certain errors that might be reflected in this guide._  
+_This guide is meant for inspection by recruiting personnel or amateurs who are trying to understand the API landscape._
 _(Factual section)_
