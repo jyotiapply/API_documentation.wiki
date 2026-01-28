@@ -14,6 +14,6 @@ _(***Literal warning)_
 
  _I had designed and authored this guide way back in 2017. I have pursued many API courses and worked on API projects post that. So, kindly be informed that I have much more knowledge than certain errors that might be reflected in this guide._  
 _**UPDATE**: Removed contents of '3. Active Directory Requests and Responses' onwards because this guide was cloned numerous times._  
-_Contact me in case you wish to procure the complete guide._  
+_Contact me at jyotiapply@hotmail.com in case you wish to procure the complete guide._  
 _This guide is meant for inspection by recruiting personnel or amateurs who are trying to understand the API landscape._  
 _(Factual section)_
